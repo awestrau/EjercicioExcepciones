@@ -1,0 +1,12 @@
+[2026-03-16 23:15:23] MaterialNoDisponibleException - El material L001 ya está prestado.
+[2026-03-16 23:15:23] MaterialNoEncontradoException - No se encontró el material con ID: L999
+[2026-03-16 23:15:23] UsuarioNoEncontradoException - No se encontró el usuario con ID: 99
+[2026-03-16 23:15:23] MaximoPrestamosException - El usuario Alice ya alcanzó el máximo de 3 préstamos permitidos.
+[2026-03-16 23:23:14] MaterialNoDisponibleException - El material L001 ya está prestado.
+[2026-03-16 23:23:14] MaterialNoEncontradoException - No se encontró el material con ID: L999
+[2026-03-16 23:23:14] UsuarioNoEncontradoException - No se encontró el usuario con ID: 99
+[2026-03-16 23:23:14] MaximoPrestamosException - El usuario Alice ya alcanzó el máximo de 3 préstamos permitidos.
+[2026-03-16 23:29:02] MaterialNoDisponibleException - El material L001 ya está prestado.
+[2026-03-16 23:29:02] MaterialNoEncontradoException - No se encontró el material con ID: L999
+[2026-03-16 23:29:02] UsuarioNoEncontradoException - No se encontró el usuario con ID: 99
+[2026-03-16 23:29:02] MaximoPrestamosException - El usuario Alice ya alcanzó el máximo de 3 préstamos permitidos.

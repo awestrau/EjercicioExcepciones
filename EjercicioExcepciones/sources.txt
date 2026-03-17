@@ -1,0 +1,13 @@
+src/excepciones/BibliotecaException.java
+src/excepciones/MaterialNoDisponibleException.java
+src/excepciones/MaterialNoEncontradoException.java
+src/excepciones/MaximoPrestamosException.java
+src/excepciones/UsuarioNoEncontradoException.java
+src/modelos/Libro.java
+src/modelos/Revista.java
+src/modelos/Usuario.java
+src/modelos/Material.java
+src/modelos/Prestable.java
+src/servicios/Biblioteca.java
+src/servicios/RegistroErrores.java
+src/app/Main.java
