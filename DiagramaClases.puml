@@ -1,0 +1,108 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+package excepciones {
+    class Exception
+    class BibliotecaException
+    class MaterialNoDisponibleException
+    class MaterialNoEncontradoException
+    class UsuarioNoEncontradoException
+    class MaximoPrestamosException
+
+    Exception <|-- BibliotecaException
+    BibliotecaException <|-- MaterialNoDisponibleException
+    BibliotecaException <|-- MaterialNoEncontradoException
+    BibliotecaException <|-- UsuarioNoEncontradoException
+    BibliotecaException <|-- MaximoPrestamosException
+}
+
+package modelos {
+    interface Prestable {
+        + prestar() : void
+        + devolver() : void
+        + estaPrestado() : boolean
+    }
+
+    abstract class Material {
+        - id : String
+        - titulo : String
+        - prestado : boolean
+        + Material(id: String, titulo: String)
+        + getId() : String
+        + getTitulo() : String
+        + estaPrestado() : boolean
+        + setPrestado(prestado: boolean) : void
+    }
+
+    class Libro {
+        - autor : String
+        - isbn : String
+        + Libro(id: String, titulo: String, autor: String, isbn: String)
+        + prestar() : void
+        + devolver() : void
+        + toString() : String
+    }
+
+    class Revista {
+        - numero : int
+        + Revista(id: String, titulo: String, numero: int)
+        + prestar() : void
+        + devolver() : void
+        + toString() : String
+    }
+
+    class Usuario {
+        - id : int
+        - nombre : String
+        - prestamos : List<Material>
+        + Usuario(id: int, nombre: String)
+        + getId() : int
+        + getNombre() : String
+        + prestarMaterial(material: Material) : void
+        + devolverMaterial(material: Material) : void
+        + cantidadPrestamos() : int
+    }
+
+    Material <|-- Libro
+    Prestable <|.. Libro
+    Material <|-- Revista
+    Prestable <|.. Revista
+    Usuario "1" o--> "0..3" Material : prestamos
+}
+
+package servicios {
+    class Biblioteca {
+        - materiales : List<Material>
+        - usuarios : List<Usuario>
+        + Biblioteca()
+        + registrarMaterial(material: Material) : void
+        + registrarUsuario(usuario: Usuario) : void
+        + buscarMaterial(id: String) : Material
+        + buscarUsuario(id: int) : Usuario
+        + prestarMaterial(usuarioId: int, materialId: String) : void
+        + devolverMaterial(usuarioId: int, materialId: String) : void
+    }
+
+    class RegistroErrores {
+        + {static} registrar(e: Exception) : void
+    }
+
+    Biblioteca "1" o--> "*" Material : materiales
+    Biblioteca "1" o--> "*" Usuario : usuarios
+}
+
+package app {
+    class Main {
+        + {static} main(args: String[]) : void
+    }
+}
+
+Main ..> Biblioteca : usa
+Main ..> RegistroErrores : usa
+Biblioteca ..> RegistroErrores : <<throws>>
+Biblioteca ..> MaterialNoDisponibleException : <<throws>>
+Biblioteca ..> MaterialNoEncontradoException : <<throws>>
+Biblioteca ..> UsuarioNoEncontradoException : <<throws>>
+Biblioteca ..> MaximoPrestamosException : <<throws>>
+
+@enduml
